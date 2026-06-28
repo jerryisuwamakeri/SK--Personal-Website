@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night text-silver font-sans antialiased;
+}
+
+::selection {
+  background: #d8a657;
+  color: #0b0605;
+}
+
+/* Slim, dark scrollbar to match the cinematic theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0605;
+}
+::-webkit-scrollbar-thumb {
+  background: #241c17;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a2e25;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wide px-5 sm:px-8 lg:px-12;
+  }
+
+  .display {
+    @apply font-display uppercase leading-[0.92] tracking-[0.01em];
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.35em] text-ember;
+  }
+
+  .rule {
+    @apply mx-auto mt-6 h-px w-20 bg-gradient-to-r from-transparent via-silver/60 to-transparent;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-500;
+  }
+  .card:hover {
+    @apply border-white/20 bg-white/[0.05];
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-all duration-300;
+  }
+  .pill-solid {
+    @apply pill bg-silver text-night hover:bg-white hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.5)];
+  }
+  .pill-ghost {
+    @apply pill border border-white/20 text-silver hover:border-white/60 hover:bg-white/5;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-ember after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+/* Section dividers using a faint warm vignette */
+.vignette {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(216, 166, 87, 0.06), transparent 60%);
+}
